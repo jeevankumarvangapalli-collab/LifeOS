@@ -1,43 +1,58 @@
-# Life OS – Student Life Management System
+# Life OS — Smart Student Life Management System
 
-A cross-platform student life management system designed with a modern, premium dark theme across web and Android.
+A cross-platform, multi-user student life management system designed with a modern dark UI across web and Android, synchronized through a single FastAPI backend and Supabase PostgreSQL.
 
 ## Project Structure
 
 ```text
 LifeOS/
 ├── apps/
-│   ├── web/          # Web application (React + Vite + TypeScript)
-│   └── android/      # Android application (React Native + Expo + TypeScript)
-├── backend/          # REST API server (Python + FastAPI)
+│   ├── web/              # Web application (React + Vite + TypeScript)
+│   └── android/          # Android application (React Native + Expo + TypeScript)
+├── backend/              # REST API server (Python + FastAPI)
 ├── shared/
-│   ├── types/        # Shared TypeScript type definitions
-│   └── constants/    # Shared constants across apps
-├── docs/             # Project documentation
+│   ├── types/            # Shared TypeScript domain models
+│   └── constants/        # Shared navigation metadata, tokens & planner rules
+├── docs/
+│   └── ARCHITECTURE.md   # Architecture & phased delivery plan
 ├── .gitignore
 └── README.md
 ```
 
-## Technology Stack & Requirements
+## Development Phases
 
-| Layer | Technology / Requirement | Status |
+| Phase | Scope | Status |
 | --- | --- | --- |
-| **Website** | React + Vite + TypeScript | Planned |
-| **Android** | React Native + Expo + TypeScript (installable APK output) | Planned |
-| **Backend** | Python + FastAPI | Planned |
-| **Database** | Supabase PostgreSQL | Planned |
-| **Authentication** | Email/password and Google login | Planned |
-| **Design** | Modern premium dark theme | Planned |
+| **1** | Project foundation and website dashboard (`apps/web`, `shared`, `docs`) | Active |
+| **2** | Android application (React Native + Expo + TypeScript) | Planned |
+| **3** | FastAPI backend (`backend/`) | Planned |
+| **4** | Supabase PostgreSQL database and authentication (email/password & Google) | Planned |
+| **5** | Tasks, schedules and reminders | Planned |
+| **6** | Smart planner engine (approval-gated suggestions) | Planned |
+| **7** | Goals, study, fitness, finance and analytics | Planned |
+| **8** | Integration, testing and installable APK generation | Planned |
 
-## Current Status
+## Running the Phase 1 Website
 
-This repository currently contains only the initial project foundation (directory structure, `README.md`, and `.gitignore`). Dependencies, application screens, authentication, and database configuration have not been added yet.
+```bash
+cd apps/web
+npm install
+npm run dev
+```
 
-## Planned Setup Order
+For production verification:
 
-1. Initialize the `apps/web/` Vite + React + TypeScript project.
-2. Initialize the `apps/android/` Expo + React Native + TypeScript project (configured for APK builds).
-3. Initialize the `backend/` Python + FastAPI service.
-4. Populate `shared/types/` and `shared/constants/` with shared contracts.
-5. Configure Supabase PostgreSQL and implement email/password and Google authentication.
-6. Build core UI screens with a consistent dark theme and document architecture decisions in `docs/`.
+```bash
+cd apps/web
+npm run typecheck
+npm run lint
+npm run build
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [apps/web/README.md](apps/web/README.md) for architecture details and environment configuration.
+
+---
+
+## Credits
+
+Created & Developed by Jeevan Kumar
