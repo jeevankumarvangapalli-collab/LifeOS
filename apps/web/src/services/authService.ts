@@ -1,6 +1,9 @@
 import type { AuthError, Session, SupabaseClient, User } from '@supabase/supabase-js'
 import { getSupabaseClient } from '@/services/supabaseClient'
 import { PENDING_DISPLAY_NAME_KEY } from '@/services/privacyStorage'
+import { buildAuthCallbackUrl, sanitizeRedirectPath } from '@/services/authRedirect'
+
+export { sanitizeRedirectPath }
 
 export interface UserProfile {
   id: string
@@ -47,16 +50,7 @@ export function consumePendingDisplayName(): string | null {
 }
 
 export function getAuthCallbackUrl(): string {
-  return `${window.location.origin}/auth/callback`
-}
-
-export function sanitizeRedirectPath(raw: unknown): string {
-  if (typeof raw !== 'string') return '/'
-  if (!raw.startsWith('/') || raw.startsWith('//')) return '/'
-  if (raw.startsWith('/login') || raw.startsWith('/signup') || raw.startsWith('/auth/')) {
-    return '/'
-  }
-  return raw
+  return buildAuthCallbackUrl(window.location.origin)
 }
 
 function mapAuthError(error: AuthError | Error): {
